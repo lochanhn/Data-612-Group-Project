@@ -23,7 +23,9 @@ Station attention reduced high-pollution error relative to the temporal Transfor
 
 | Path | Contents |
 |---|---|
-| [final_submission/](final_submission/) | Final PowerPoint, PDF report, Markdown source, and live demo. The separate source/data ZIP is for submission and can run the demo with the supplied checkpoints. |
+| [Final Presentation](final_submission/Final%20Presentation/) | PowerPoint deck with speaker notes. |
+| [Final Report](final_submission/Final%20Report/) | PDF report, Markdown source, and the source and data ZIP with trained checkpoints. |
+| [demo_forecast.py](final_submission/demo_forecast.py) | Live forecast demo used in the presentation. |
 | [air_quality_project.py](air_quality_project.py) | Data loading, preprocessing, chronological splits, models, training, evaluation and plots. |
 | [exploratory_analysis.py](exploratory_analysis.py) | Training-period data checks, missingness summaries and exploratory plots. |
 | [run_validation_experiments.py](run_validation_experiments.py) and [verify_validation_experiments.py](verify_validation_experiments.py) | Learning-rate comparisons, repeats across seeds, and verification of predictions and checkpoints. |
@@ -87,9 +89,9 @@ Full training runs multiple model fits and takes time on CPU. The scripts record
 With Pandoc and XeLaTeX installed, run from the project directory:
 
 ```sh
-pandoc final_submission/final_report.md --number-sections --pdf-engine=xelatex \
+pandoc 'final_submission/Final Report/final_report.md' --number-sections --pdf-engine=xelatex \
   -V 'mainfont=Times New Roman' -V colorlinks=true \
-  -o final_submission/DATA612_Final_Report.pdf
+  -o 'final_submission/Final Report/DATA612_Final_Report.pdf'
 ```
 
 ## Dataset and references
