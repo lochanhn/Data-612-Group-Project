@@ -1,29 +1,99 @@
-# DATA 612 Air Quality Project
+# DATA 612 Group Project — Beijing PM2.5 Forecasting
 
-This project forecasts the next 24 hours of PM2.5 at 12 Beijing monitoring stations from the previous 72 hours of observations.
+Lochan Hulibele Nagesh, Haneesh Kilaru, and Abhinav Citigori
 
-## Run the experiment
+We use the previous 72 hours of pollution and weather observations to predict hourly PM2.5 over the next 24 hours at 12 Beijing stations. The project compares simple forecasts, an LSTM, a temporal Transformer, and a Transformer with cross-station attention.
 
-Install the packages in `requirements.txt`, then run:
+## Results at a glance
 
-```bash
+All scores below are mean absolute error (MAE) in µg/m³. Lower is better.
+
+| Original test comparison | Overall MAE | High-pollution MAE |
+|---|---:|---:|
+| Previous-day seasonal | 72.23 | 123.22 |
+| Persistence | 51.01 | 91.99 |
+| LSTM | **44.12** | **87.75** |
+| Temporal Transformer | 47.45 | 96.28 |
+| Spatio-temporal Transformer | 47.72 | 91.40 |
+| Spatio-temporal Transformer without weather | 49.20 | 88.03 |
+
+Station attention reduced high-pollution error relative to the temporal Transformer. In a follow-up with matched training settings, using the last encoded hour lowered mean validation MAE from 29.84 to 28.97 across three seeds. On the original test dates, its error changed from 46.96 to 46.75 overall and from 98.05 to 108.79 on high-pollution hours. The follow-up reused the original test dates after selecting its variant on validation.
+
+## Project map
+
+| Path | Contents |
+|---|---|
+| [final_submission/](final_submission/) | Final PowerPoint, PDF report, Markdown source, and live demo. The separate source/data ZIP is for submission and can run the demo with the supplied checkpoints. |
+| [air_quality_project.py](air_quality_project.py) | Data loading, preprocessing, chronological splits, models, training, evaluation and plots. |
+| [exploratory_analysis.py](exploratory_analysis.py) | Training-period data checks, missingness summaries and exploratory plots. |
+| [run_validation_experiments.py](run_validation_experiments.py) and [verify_validation_experiments.py](verify_validation_experiments.py) | Learning-rate comparisons, repeats across seeds, and verification of predictions and checkpoints. |
+| [run_forecast_improvements.py](run_forecast_improvements.py) | Temporal Transformer variants, validation-based selection, and frozen evaluation. |
+| [results/full/](results/full/) | Original scores, training histories, and figures, including performance by station and forecast hour. |
+| [results/validation_experiments/](results/validation_experiments/) | Reference trial settings, scores, and verification summary. |
+| [results/forecast_improvements/](results/forecast_improvements/) | Variant comparisons, selection details, and retrospective test scores. |
+| [results/eda/](results/eda/) | Training-data summaries and plots. |
+| `data/raw/` and `models/` | Local dataset cache and trained models. The submission ZIP includes the UCI dataset and the two demo checkpoints. |
+| [proposal.md](proposal.md), [interim_progress_report.md](interim_progress_report.md), and [report.md](report.md) | Earlier project documents. Their PDFs are under `output/pdf/`. |
+| [implementation_plan.md](implementation_plan.md) and [forecast_improvement_plan.md](forecast_improvement_plan.md) | Original experiment design and follow-up checklist. |
+| [requirements.txt](requirements.txt) and [run_zaratan.slurm](run_zaratan.slurm) | Python requirements and the optional cluster script for the original experiment. Reported results were produced on an Apple M4 CPU. |
+
+## Install and run the live demo
+
+Run these commands from the project directory or the root of the extracted source/data ZIP. The experiments used Python 3.11.
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m final_submission.demo_forecast
+```
+
+The demo prints 24 hourly predictions for Gucheng starting January 1, 2017, and compares persistence, the trained spatio-temporal Transformer, and the trained LSTM. It prints MAE for that window. An alternate station can be selected with `--station Dongsi`. The `--start` argument accepts an exact hour with at least 72 earlier hours and 24 target hours inside the historical test split.
+
+The demo needs `models/full/spatiotemporal_transformer.keras` and `models/full/lstm.keras`. Both are included in the submission archive. If working from Git alone, generate them with the original training command below. The project extracts the included UCI ZIP automatically. When the archive is absent, the loader downloads the data directly from UCI.
+
+## Reproduce the experiments
+
+For a fast pipeline check using a small subset, run `python air_quality_project.py --mode smoke`. For full training and evaluation, run the following in a separate working copy so the results you already have stay available.
+
+```sh
 python air_quality_project.py --mode full --train-stride 2
 ```
 
-The dataset is downloaded automatically when it is not already available. Trained models are saved under `models/full`, and tables and figures are saved under `results/full`.
+The original comparison writes plots and score tables to `results/full/`. The dataset is split chronologically into training (Mar 2013–Feb 2016), validation (Mar–Aug 2016), and test (Sep 2016–Feb 2017). Standardization uses training-period statistics, and model training uses the validation period for early stopping.
 
-For a quick code check, use:
+For fresh follow-up runs, move the saved result snapshots in the working copy to a separate directory before training. This clears the prior frozen selection and run metadata from the working output paths. Skip this move when resuming your own interrupted training run.
 
-```bash
-python air_quality_project.py --mode smoke
+```sh
+mkdir -p previous_results
+for folder in validation_experiments forecast_improvements; do
+  if [ -d "results/$folder" ]; then
+    mv "results/$folder" previous_results/
+  fi
+done
+
+python run_validation_experiments.py
+python verify_validation_experiments.py
+python run_forecast_improvements.py --stage smoke
+python run_forecast_improvements.py
+python run_forecast_improvements.py --stage freeze
+python run_forecast_improvements.py --stage frozen-evaluation
 ```
 
-## Build the report
+Full training runs multiple model fits and takes time on CPU. The scripts record seeds and settings. Scores can vary with hardware and library versions. The archive includes the original result summaries for comparison.
 
-With Pandoc and XeLaTeX installed, run:
+## Build the final report
 
-```bash
-python build_report.py
+With Pandoc and XeLaTeX installed, run from the project directory:
+
+```sh
+pandoc final_submission/final_report.md --number-sections --pdf-engine=xelatex \
+  -V 'mainfont=Times New Roman' -V colorlinks=true \
+  -o final_submission/DATA612_Final_Report.pdf
 ```
 
-The PDF is written to `output/pdf/DATA612_Air_Quality_Project_Report.pdf`.
+## Dataset and references
+
+The Beijing Multi-Site Air Quality dataset is distributed under CC BY 4.0. [UCI dataset and citation](https://doi.org/10.24432/C5RK5G)
+
+The architecture draws on the original Transformer and AirFormer. The report lists all references and explains how the models were adapted. [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [AirFormer](https://arxiv.org/abs/2211.15979)
