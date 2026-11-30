@@ -4,6 +4,12 @@ Lochan Hulibele Nagesh, Haneesh Kilaru, and Abhinav Citigori
 
 We use the previous 72 hours of pollution and weather observations to predict hourly PM2.5 over the next 24 hours at 12 Beijing stations. The project compares simple forecasts, an LSTM, a temporal Transformer, and a Transformer with cross-station attention.
 
+## Final deliverables
+
+- [Final Presentation](final_submission/Final%20Presentation/) contains the PowerPoint with speaker notes.
+- [Final Report](final_submission/Final%20Report/) contains the PDF, Markdown source, and the source and data ZIP. The ZIP includes the dataset and two trained models for running the demo.
+- [Course requirements](docs/requirements/Project_Presentation_and_Report_Requirements.pdf) describe the presentation, report, and submission criteria.
+
 ## Results at a glance
 
 All scores below are mean absolute error (MAE) in µg/m³. Lower is better.
@@ -23,21 +29,18 @@ Station attention reduced high-pollution error relative to the temporal Transfor
 
 | Path | Contents |
 |---|---|
-| [Final Presentation](final_submission/Final%20Presentation/) | PowerPoint deck with speaker notes. |
-| [Final Report](final_submission/Final%20Report/) | PDF report, Markdown source, and the source and data ZIP with trained checkpoints. |
-| [demo_forecast.py](final_submission/demo_forecast.py) | Live forecast demo used in the presentation. |
-| [air_quality_project.py](air_quality_project.py) | Data loading, preprocessing, chronological splits, models, training, evaluation and plots. |
-| [exploratory_analysis.py](exploratory_analysis.py) | Training-period data checks, missingness summaries and exploratory plots. |
+| [final_submission/](final_submission/) | Final Presentation, Final Report, and the [live demo script](final_submission/demo_forecast.py). |
+| [docs/plans/](docs/plans/) | Original implementation plan and completed forecast improvement plan. |
+| [docs/archive/](docs/archive/) | Earlier project versions, grouped by [proposal](docs/archive/proposal/), [interim report](docs/archive/interim-report/), and [original report](docs/archive/original-report/). Each has its Markdown source and PDF. |
+| [scripts/](scripts/) | Exploratory analysis, earlier PDF builders, and the optional Zaratan job script. Run `python -m scripts.exploratory_analysis` from the project root to regenerate the training-data plots. |
+| [air_quality_project.py](air_quality_project.py) | Data loading, preprocessing, chronological splits, models, training, evaluation, and plots. |
 | [run_validation_experiments.py](run_validation_experiments.py) and [verify_validation_experiments.py](verify_validation_experiments.py) | Learning-rate comparisons, repeats across seeds, and verification of predictions and checkpoints. |
 | [run_forecast_improvements.py](run_forecast_improvements.py) | Temporal Transformer variants, validation-based selection, and frozen evaluation. |
-| [results/full/](results/full/) | Original scores, training histories, and figures, including performance by station and forecast hour. |
-| [results/validation_experiments/](results/validation_experiments/) | Reference trial settings, scores, and verification summary. |
-| [results/forecast_improvements/](results/forecast_improvements/) | Variant comparisons, selection details, and retrospective test scores. |
-| [results/eda/](results/eda/) | Training-data summaries and plots. |
-| `data/raw/` and `models/` | Local dataset cache and trained models. The submission ZIP includes the UCI dataset and the two demo checkpoints. |
-| [proposal.md](proposal.md), [interim_progress_report.md](interim_progress_report.md), and [report.md](report.md) | Earlier project documents. Their PDFs are under `output/pdf/`. |
-| [implementation_plan.md](implementation_plan.md) and [forecast_improvement_plan.md](forecast_improvement_plan.md) | Original experiment design and follow-up checklist. |
-| [requirements.txt](requirements.txt) and [run_zaratan.slurm](run_zaratan.slurm) | Python requirements and the optional cluster script for the original experiment. Reported results were produced on an Apple M4 CPU. |
+| [results/](results/) | [Exploration](results/eda/), [original experiments](results/full/), [reference trials](results/validation_experiments/), and [forecast improvements](results/forecast_improvements/). |
+| `data/raw/` and `models/` | Local dataset cache and checkpoints. The source and data ZIP also includes the UCI archive and the two demo checkpoints. |
+| [requirements.txt](requirements.txt) | Python dependencies for the experiments and demo. |
+
+The training commands below run from the project root. The archived integrity manifest records file paths from the original experiment layout.
 
 ## Install and run the live demo
 
@@ -90,6 +93,7 @@ With Pandoc and XeLaTeX installed, run from the project directory:
 
 ```sh
 pandoc 'final_submission/Final Report/final_report.md' --number-sections --pdf-engine=xelatex \
+  --resource-path='final_submission/Final Report' \
   -V 'mainfont=Times New Roman' -V colorlinks=true \
   -o 'final_submission/Final Report/DATA612_Final_Report.pdf'
 ```

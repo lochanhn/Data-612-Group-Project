@@ -16,7 +16,7 @@ import seaborn as sns
 from air_quality_project import NUMERIC_FEATURES, TRAIN_END, load_raw_data, prepare_data
 
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 OUTPUT = HERE / "results" / "eda"
 
 

@@ -115,7 +115,7 @@ The last-hour variant had the lowest mean validation MAE. On the 1,213,376 origi
 
 The selected variant lowered overall historical test MAE by 0.21 µg/m³ (0.44%). RMSE rose by 0.48, and high-pollution MAE rose by 10.74. Its biggest gain among the reported forecast hours was at hour 6, where MAE fell from 37.22 to 36.35. At hour 24, MAE rose from 63.11 to 63.38. The original LSTM run still had the lowest historical test MAE across the project.
 
-![An example Gucheng event from the original test period. The plotted models miss the full size of the observed peak.](results/full/plots/forecast_example.png){width=78% fig-pos=H}
+![An example Gucheng event from the original test period. The plotted models miss the full size of the observed peak.](../../results/full/plots/forecast_example.png){width=78% fig-pos=H}
 
 \clearpage
 

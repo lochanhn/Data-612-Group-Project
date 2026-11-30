@@ -124,7 +124,7 @@ The validation set was used during training, but the test set was not. The test 
 | Persistence | 51.01 | 84.26 | 91.99 | 29.38% |
 | Previous-day seasonal | 72.23 | 106.16 | 123.22 | 0.00% |
 
-![](results/full/plots/model_comparison.png){width=96%}
+![](../../../results/full/plots/model_comparison.png){width=96%}
 
 *Figure 1. Overall MAE and RMSE on the untouched test period.*
 
@@ -138,7 +138,7 @@ The result changes during high-pollution observations. The spatio-temporal model
 
 ## Forecast horizon
 
-![](results/full/plots/horizon_mae.png){width=90%}
+![](../../../results/full/plots/horizon_mae.png){width=90%}
 
 *Figure 2. MAE at each forecast hour.*
 
@@ -146,7 +146,7 @@ Errors increased with forecast distance for persistence and all neural models. A
 
 ## Station differences
 
-![](results/full/plots/station_mae.png){width=96%}
+![](../../../results/full/plots/station_mae.png){width=96%}
 
 *Figure 3. Test MAE for each monitoring station.*
 
@@ -158,13 +158,13 @@ Removing weather inputs increased the spatio-temporal model's overall MAE from 4
 
 ## Training behavior and pollution peaks
 
-![](results/full/plots/training_history.png){width=94%}
+![](../../../results/full/plots/training_history.png){width=94%}
 
 *Figure 4. Training and validation Huber loss.*
 
 Training loss continued to decrease for all neural models, while validation loss was lowest early and then rose. Early stopping prevented the later overfit weights from being used. All models restored their epoch-2 checkpoint.
 
-![](results/full/plots/forecast_example.png){width=94%}
+![](../../../results/full/plots/forecast_example.png){width=94%}
 
 *Figure 5. A representative high-pollution test forecast at Gucheng.*
 

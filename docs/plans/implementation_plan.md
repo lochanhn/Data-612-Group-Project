@@ -60,10 +60,10 @@ The proposed model beat both simple baselines. It did not beat the temporal-only
 
 - `air_quality_project.py`: complete data, training, evaluation, and plotting pipeline.
 - `requirements.txt`: reproducible Python dependencies.
-- `run_zaratan.slurm`: optional Zaratan GPU job.
+- `scripts/run_zaratan.slurm`: optional Zaratan GPU job.
 - `results/`: metrics, plots, training histories, settings, and model summaries.
-- `report.md`: final report based only on generated results.
-- `output/pdf/DATA612_Air_Quality_Project_Report.pdf`: final PDF report.
+- `docs/archive/original-report/report.md`: final report based only on generated results.
+- `docs/archive/original-report/DATA612_Air_Quality_Project_Report.pdf`: final PDF report.
 
 ## Technical design
 

@@ -93,7 +93,7 @@ The working prototype is in `air_quality_project.py`. Model checkpoints are save
 
 We examined 315,648 station records from the training period, covering 26,304 hours at each of the 12 stations. The figures below were generated directly from these observations. Missing measurements were excluded when calculating monthly means and station correlations.
 
-![](results/eda/training_data_overview.png){width=100%}
+![](../../../results/eda/training_data_overview.png){width=100%}
 
 *Figure 1. Missing measurements and monthly PM2.5 patterns in the training data, March 2013 through February 2016.*
 
@@ -101,13 +101,13 @@ The left panel shows why missing-value handling is needed. CO has the highest mi
 
 The right panel shows substantial changes in pollution over time. Monthly mean PM2.5 ranges from about 42.8 to 150.5 micrograms per cubic meter. These changes support using recent history and calendar information as model inputs.
 
-![](results/eda/training_station_correlations.png){width=78%}
+![](../../../results/eda/training_station_correlations.png){width=78%}
 
 *Figure 2. Correlation of observed hourly PM2.5 between the 12 stations during the training period. Values closer to 1 indicate stronger movement together.*
 
 Correlations between different stations range from about 0.78 to 0.97. The stations often experience related pollution patterns, which motivates investigating spatial attention. This relationship alone does not prove a forecasting benefit.
 
-The figures and supporting data are saved under `results/eda/` and can be regenerated with `exploratory_analysis.py`.
+The figures and supporting data are saved under `results/eda/` and can be regenerated with `python -m scripts.exploratory_analysis` from the project root.
 
 ## Prototype checks
 

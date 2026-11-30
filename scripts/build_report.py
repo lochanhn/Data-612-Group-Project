@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Convert the interim project report from Markdown to PDF."""
+"""Convert report.md to the final class project PDF."""
 
 from pathlib import Path
 import shutil
 import subprocess
 
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "interim_progress_report.md"
-OUTPUT = HERE / "output" / "pdf" / "DATA612_Interim_Project_Report.pdf"
+ROOT = Path(__file__).resolve().parents[1]
+DOCUMENT_DIR = ROOT / "docs" / "archive" / "original-report"
+SOURCE = DOCUMENT_DIR / "report.md"
+OUTPUT = DOCUMENT_DIR / "DATA612_Air_Quality_Project_Report.pdf"
 
 
 def main():
@@ -26,14 +27,14 @@ def main():
             "--standalone",
             "--number-sections",
             f"--pdf-engine={xelatex}",
-            f"--resource-path={HERE}",
+            f"--resource-path={DOCUMENT_DIR}",
             "-V", "documentclass=article",
             "-V", "mainfont=Times New Roman",
             "-V", "monofont=Courier New",
             "-V", "colorlinks=false",
             "-o", str(OUTPUT),
         ],
-        cwd=HERE,
+        cwd=ROOT,
         check=True,
     )
     print(OUTPUT)

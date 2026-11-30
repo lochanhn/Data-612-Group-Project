@@ -6,9 +6,10 @@ import shutil
 import subprocess
 
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "proposal.md"
-OUTPUT = HERE / "output" / "pdf" / "DATA612_Class_Project_Proposal.pdf"
+ROOT = Path(__file__).resolve().parents[1]
+DOCUMENT_DIR = ROOT / "docs" / "archive" / "proposal"
+SOURCE = DOCUMENT_DIR / "proposal.md"
+OUTPUT = DOCUMENT_DIR / "DATA612_Class_Project_Proposal.pdf"
 
 
 def main():
@@ -26,14 +27,14 @@ def main():
             "--standalone",
             "--number-sections",
             f"--pdf-engine={xelatex}",
-            f"--resource-path={HERE}",
+            f"--resource-path={DOCUMENT_DIR}",
             "-V", "documentclass=article",
             "-V", "mainfont=Times New Roman",
             "-V", "monofont=Courier New",
             "-V", "colorlinks=false",
             "-o", str(OUTPUT),
         ],
-        cwd=HERE,
+        cwd=ROOT,
         check=True,
     )
     print(OUTPUT)
