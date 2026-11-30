@@ -1,0 +1,6 @@
+{
+  "lstm": 0.001,
+  "temporal_transformer": 0.001,
+  "spatiotemporal_transformer": 0.001,
+  "no_weather": 0.001
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "runs_checked": 16,
+  "reloaded_selected_models": 4,
+  "prediction_shape": [
+    4321,
+    24,
+    12
+  ],
+  "evaluation_split": "validation",
+  "checks": [
+    "metrics recomputed from saved predictions",
+    "best epoch matches validation MAE",
+    "three seeds per selected model",
+    "repeat summary matches individual runs",
+    "reloaded checkpoints reproduce predictions"
+  ]
+}

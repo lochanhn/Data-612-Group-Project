@@ -1,0 +1,22 @@
+# Local environment and caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Downloaded data and generated training artifacts
+/data/raw/
+/models/
+*.npz
+/results/smoke/
+/results/zaratan-*.out
+
+# Alternate project proposal
+/*What my friend gave.pdf
+
+# Per-fit working state depends on local predictions and model files
+/results/validation_experiments/validation_*/
+/results/forecast_improvements/improvement_*/
+/results/forecast_improvements/frozen_evaluation/verification.json

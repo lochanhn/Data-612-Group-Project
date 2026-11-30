@@ -1,0 +1,40 @@
+{
+  "models": [
+    "lstm",
+    "temporal_transformer",
+    "spatiotemporal_transformer",
+    "no_weather"
+  ],
+  "seeds": [
+    612,
+    613,
+    614
+  ],
+  "candidate_learning_rates": [
+    0.001,
+    0.0005
+  ],
+  "settings": {
+    "epochs": 12,
+    "batch_size": 64,
+    "train_stride": 4,
+    "patience": 3,
+    "model_dim": 64,
+    "num_heads": 4,
+    "ff_dim": 128,
+    "temporal_blocks": 2,
+    "spatial_blocks": 1,
+    "lstm_units": 64,
+    "dropout": 0.1,
+    "monitor": "val_scaled_mae"
+  },
+  "selection_rule": "Lowest validation MAE at seed 612, separately for each model; repeat its rate at seeds 613 and 614.",
+  "test_policy": "No test predictions or test scores in this experiment. Original test results already exist and are not an unseen benchmark for further tuning.",
+  "versions": {
+    "keras": "3.15.1",
+    "tensorflow": "2.20.0",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3"
+  },
+  "training_code_sha256": "3c1a4f3d9f7f3c4005fe47f3fb06c0b61d82dbde0dccbc99f306c480dcb5a034"
+}
