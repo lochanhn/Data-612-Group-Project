@@ -10,7 +10,7 @@ We use the previous 72 hours of pollution and weather observations to predict ho
 |---|---|
 | Final report | [PDF](final_submission/Final%20Report/DATA612_Final_Report.pdf) and [Markdown source](final_submission/Final%20Report/final_report.md) |
 | Code, data and trained models | [Download the source and data ZIP](final_submission/Final%20Report/DATA612_Source_and_Data.zip?raw=true) |
-| Presentation and demo | [PowerPoint](final_submission/Final%20Presentation/DATA612_Project_Presentation.pptx), [backup video](final_submission/Final%20Presentation/DATA612_Backup_Demo.mp4) and [demo run sheet](final_submission/Final%20Presentation/Presentation_Run_Sheet.md) |
+| Presentation and demo | [Final PowerPoint with notes](final_submission/Final%20Presentation/DATA612_Project_Presentation_Slides_2.pptx), [backup video](final_submission/Final%20Presentation/DATA612_Backup_Demo.mp4) and [demo run sheet](final_submission/Final%20Presentation/Presentation_Run_Sheet.md) |
 | Main Python pipeline | [air_quality_project.py](air_quality_project.py) |
 | Evaluation evidence | [Historical test](results/full/metrics.csv), [measured targets only](results/full/observed_target_metrics.csv), [adaptive sharing validation](results/station_gate/validation_summary.csv) |
 | Course requirements | [Presentation and report rubric](docs/requirements/Project_Presentation_and_Report_Requirements.pdf) |

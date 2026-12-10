@@ -2,18 +2,20 @@
 
 The session is **20 minutes of presentation, including the demo, then 7 minutes of Q&A**. Use PowerPoint Presenter View for the spoken script. The presenter assignments and actions below are for rehearsal.
 
+Use `DATA612_Project_Presentation_Slides_2.pptx` in Presenter View. The timing below is a rehearsal target and includes space for pauses, transitions, and the terminal demo.
+
 | Presentation clock | Speaker | Slides | What to cover |
 | --- | --- | --- | --- |
-| 0:00–5:55 | Lochan | 1–5 | Opening question, project overview, problem and proposed solution |
-| 5:55–13:15 | Haneesh | 6–10 | Tools, architecture and live demo. Aim to start the demo at 10:55. |
-| 13:15–20:00 | Abhinav | 11–14 | Evaluation, baseline comparisons, follow-up, limitations and closing |
-| 20:00–27:00 | All three | Q&A | Share questions by topic |
+| 0:00–5:45 | Lochan | 1–6 | Project overview, data preparation, research questions and proposed solution |
+| 5:45–10:45 | Haneesh | 7–11 | Tools, architecture and training, followed by the handoff to Abhinav |
+| 10:45–20:00 | Abhinav | 12–18 | Live demo, evaluation, results, conclusions and references |
+| 20:00–27:00 | All three | 19–21 if useful | Q&A with appendix slides available |
 
-The notes contain about 2,020 words. At 112 words per minute, the spoken portion runs about 18 minutes. The remaining time covers pointing to the diagram and results, slide changes, handoffs and the terminal run. Treat the times as rehearsal targets. If the first two speakers run long, read hour 1 and hour 17 in the demo and move straight to the one-day scores. Keep the closing and the full-test comparisons.
+For the main talk, finish with the references on slide 18. Keep slides 19–21 ready for questions about model size, exploratory analysis, or verification.
 
-## Live demo on slide 10
+## Live demo on slide 12
 
-Run the existing Python forecast from the terminal. It loads the two trained checkpoints and uses a historical window. This is fast enough for a live presentation and shows the model doing the actual prediction.
+Abhinav runs the existing Python forecast from the terminal. It loads the two trained checkpoints and uses a historical window.
 
 ### Set up before presenting
 
@@ -32,10 +34,10 @@ From the existing Group Project folder on Lochan’s Mac:
 
 ### During the presentation
 
-1. On slide 10, read the first paragraph of the notes. Switch to the terminal and press Enter on the prepared command. The checked run completed in **8.4 seconds**. Allow around 15 seconds for the switch and run.
+1. On slide 12, read the first paragraph of the notes. Switch to the terminal and press Enter on the prepared command. The checked run completed in **8.4 seconds**. Allow around 15 seconds for the switch and run.
 2. Point to **hour 1** and read across Target, Persistence, Transformer and LSTM. The readings are 497.0, 513.0, 511.6 and 504.1 µg/m³. Then point to **hour 17**, where the target reached 608.0 and the Transformer forecast 487.9.
-3. Point to the one-day MAEs at the bottom. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. Abhinav’s next slides compare performance across the test period.
-4. If the run fails or stalls, start [the 75-second narrated backup video](DATA612_Backup_Demo.mp4). It shows the captured command and its output, including the same two hours and scores. After playback, hand the presentation to Abhinav.
+3. Point to the one-day MAEs at the bottom. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. Return to slide 13 to explain how we evaluated the full test period.
+4. If the run fails or stalls, start [the 75-second narrated backup video](DATA612_Backup_Demo.mp4). It shows the captured command and its output, including the same two hours and scores. After playback, Abhinav continues with slide 13.
 
 ## Q&A reference
 
