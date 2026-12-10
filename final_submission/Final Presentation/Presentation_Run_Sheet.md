@@ -11,7 +11,7 @@ Use `DATA612_Project_Presentation_Slides_2.pptx` in Presenter View. The timing b
 | 10:45–20:00 | Abhinav | 12–18 | Live demo, evaluation, results, conclusions and references |
 | 20:00–27:00 | All three | 19–21 if useful | Q&A with appendix slides available |
 
-For the main talk, finish with the references on slide 18. Keep slides 19–21 ready for questions about model size, exploratory analysis, or verification.
+The main script is about 1,760 words. At 110–115 words per minute, it takes roughly 15–16 minutes to read aloud. Use the remaining time to point at the diagrams and results, switch speakers, and run the demo. Finish with the references on slide 18. Keep slides 19–21 ready for questions about model size, exploratory analysis, or verification.
 
 ## Live demo on slide 12
 
