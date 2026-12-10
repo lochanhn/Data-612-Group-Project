@@ -24,7 +24,7 @@ Abhinav runs the existing Python forecast from the terminal. It loads the two tr
    - `models/full/lstm.keras`
    - `data/raw/` with the prepared dataset or the included UCI archive
 2. If you are using a fresh checkout, extract the source and data ZIP from **Final Report** into a working directory and use that as the project folder. The ZIP has the checkpoints and the dataset. Follow the README to install the dependencies in a Python environment, activate it, and use `python -m final_submission.demo_forecast`.
-3. Run the command below once during rehearsal. Confirm it prints Gucheng, the January 1, 2017 start, and all 24 rows. Increase the terminal font until it can be read from the back of the room. Open the backup MP4 locally and check both picture and audio on the room setup.
+3. Run the command below once during rehearsal. Confirm it prints Gucheng, the January 1, 2017 start, and all 24 rows. Increase the terminal font until it can be read from the back of the room. In Slide Show mode, test the Backup demo tile on slide 12. The video is silent. Keep the standalone MP4 available as a second playback option.
 
 From the existing Group Project folder on Lochan’s Mac:
 
@@ -36,8 +36,8 @@ From the existing Group Project folder on Lochan’s Mac:
 
 1. On slide 12, read the first paragraph of the notes. Switch to the terminal and press Enter on the prepared command. The checked run completed in **8.4 seconds**. Allow around 15 seconds for the switch and run.
 2. Point to **hour 1** and read across Target, Persistence, Transformer and LSTM. The readings are 497.0, 513.0, 511.6 and 504.1 µg/m³. Then point to **hour 17**, where the target reached 608.0 and the Transformer forecast 487.9.
-3. Point to the one-day MAEs at the bottom. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. Return to slide 13 to explain how we evaluated the full test period.
-4. If the run fails or stalls, start [the 75-second narrated backup video](DATA612_Backup_Demo.mp4). It shows the captured command and its output, including the same two hours and scores. After playback, Abhinav continues with slide 13.
+3. Point to the one-day MAEs below the table. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. Return to slide 13 to explain how we evaluated the full test period.
+4. If the run fails or stalls, click **Backup demo** on slide 12. The embedded video plays the captured command and output in about **50 seconds**, with no narration. Abhinav can talk over the replay. The [standalone MP4](DATA612_Backup_Demo.mp4) contains the same clip. After playback, continue with slide 13.
 
 ## Q&A reference
 
