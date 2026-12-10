@@ -13,9 +13,6 @@ __pycache__/
 /results/smoke/
 /results/zaratan-*.out
 
-# Alternate project proposal
-/*What my friend gave.pdf
-
 # Per-fit working state depends on local predictions and model files
 /results/validation_experiments/validation_*/
 /results/forecast_improvements/improvement_*/

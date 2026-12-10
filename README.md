@@ -36,13 +36,11 @@ In the adaptive-sharing experiment, the always-spatial Transformer had the lowes
 
 ## Repository map
 
-The GitHub repository also includes the presentation, archived reports, and planning documents. The ZIP focuses on the files needed to review and run the code.
+GitHub contains the presentation and grading materials. The ZIP bundles the files needed to review and run the code.
 
 | Path | Contents |
 |---|---|
 | [final_submission/](final_submission/) | Final Presentation, Final Report, and the [live demo script](final_submission/demo_forecast.py). |
-| [docs/plans/](docs/plans/) | Implementation, forecast improvement, and final rubric audit plans. |
-| [docs/archive/](docs/archive/) | Earlier project versions, grouped by [proposal](docs/archive/proposal/), [interim report](docs/archive/interim-report/), and [original report](docs/archive/original-report/). Each has its Markdown source, PDF, and original build script. |
 | [scripts/](scripts/) | Data audits, exploratory analysis, retraining, and the optional Zaratan job script. Run `python -m scripts.exploratory_analysis` from the project root to regenerate the training-data plots. |
 | [air_quality_project.py](air_quality_project.py) | Data loading, preprocessing, chronological splits, models, training, evaluation, and plots. |
 | [run_validation_experiments.py](run_validation_experiments.py) and [verify_validation_experiments.py](verify_validation_experiments.py) | Learning-rate comparisons, repeats across seeds, and verification of predictions and checkpoints. |
@@ -52,7 +50,7 @@ The GitHub repository also includes the presentation, archived reports, and plan
 | `data/raw/` and `models/` | Local dataset cache and checkpoints. The source and data ZIP also includes the UCI archive and the original checkpoints. |
 | [requirements.txt](requirements.txt) | Python dependencies for the experiments and demo. |
 
-The training commands below run from the project root. The archived integrity manifest records file paths from the original experiment layout.
+The training commands below run from the project root. The published result tables are included. Start from a fresh extraction when reproducing training or its per-run verification outputs.
 
 ## Install and run the live demo
 
