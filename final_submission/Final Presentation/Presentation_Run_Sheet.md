@@ -8,12 +8,12 @@ Use `DATA612_Project_Presentation_Slides_2.pptx` in Presenter View. The timing b
 | --- | --- | --- | --- |
 | 0:00–5:45 | Lochan | 1–6 | Project overview, data preparation, research questions and proposed solution |
 | 5:45–10:45 | Haneesh | 7–11 | Tools, architecture and training, followed by the handoff to Abhinav |
-| 10:45–20:00 | Abhinav | 12–18 | Live demo, evaluation, results, conclusions and references |
-| 20:00–27:00 | All three | 19–21 if useful | Q&A with appendix slides available |
+| 10:45–20:00 | Abhinav | 12–19 | Live demo, evaluation, results, conclusions and references |
+| 20:00–27:00 | All three | 20–22 if useful | Q&A with appendix slides available |
 
-The main script is about 1,760 words. At 110–115 words per minute, it takes roughly 15–16 minutes to read aloud. Use the remaining time to point at the diagrams and results, switch speakers, and run the demo. Finish with the references on slide 18. Keep slides 19–21 ready for questions about model size, exploratory analysis, or verification.
+The main script is about 1,760 words. At 110–115 words per minute, it takes roughly 15–16 minutes to read aloud. Use the remaining time to point at the diagrams and results, switch speakers, and run the demo. Finish with the references on slide 19. Keep slides 20–22 ready for questions about model size, exploratory analysis, or verification.
 
-## Live demo on slide 12
+## Live demo on slide 12 and backup video on slide 13
 
 Abhinav runs the existing Python forecast from the terminal. It loads the two trained checkpoints and uses a historical window.
 
@@ -24,7 +24,7 @@ Abhinav runs the existing Python forecast from the terminal. It loads the two tr
    - `models/full/lstm.keras`
    - `data/raw/` with the prepared dataset or the included UCI archive
 2. If you are using a fresh checkout, extract the source and data ZIP from **Final Report** into a working directory and use that as the project folder. The ZIP has the checkpoints and the dataset. Follow the README to install the dependencies in a Python environment, activate it, and use `python -m final_submission.demo_forecast`.
-3. Run the command below once during rehearsal. Confirm it prints Gucheng, the January 1, 2017 start, and all 24 rows. Increase the terminal font until it can be read from the back of the room. In Slide Show mode, test the Backup demo tile on slide 12. The video is silent. Keep the standalone MP4 available as a second playback option.
+3. Run the command below once during rehearsal. Confirm it prints Gucheng, the January 1, 2017 start, and all 24 rows. Increase the terminal font until it can be read from the back of the room. In Slide Show mode, test the large Backup Demo player on slide 13. The video is silent. Keep the standalone MP4 available as a second playback option.
 
 From the existing Group Project folder on Lochan’s Mac:
 
@@ -36,8 +36,8 @@ From the existing Group Project folder on Lochan’s Mac:
 
 1. On slide 12, read the first paragraph of the notes. Switch to the terminal and press Enter on the prepared command. The checked run completed in **8.4 seconds**. Allow around 15 seconds for the switch and run.
 2. Point to **hour 1** and read across Target, Persistence, Transformer and LSTM. The readings are 497.0, 513.0, 511.6 and 504.1 µg/m³. Then point to **hour 17**, where the target reached 608.0 and the Transformer forecast 487.9.
-3. Point to the one-day MAEs below the table. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. Return to slide 13 to explain how we evaluated the full test period.
-4. If the run fails or stalls, click **Backup demo** on slide 12. The embedded video plays the captured command and output in about **50 seconds**, with no narration. Abhinav can talk over the replay. The [standalone MP4](DATA612_Backup_Demo.mp4) contains the same clip. After playback, continue with slide 13.
+3. Point to the one-day MAEs below the table. Persistence scored 59.00, the Transformer 64.57 and the LSTM 93.01. A single day demonstrates how the model runs and where it can miss. If the terminal demo succeeds, jump to slide 14 to explain how we evaluated the full test period.
+4. If the run fails or stalls, advance to slide 13 and click the video. The embedded video plays the captured command and output in about **50 seconds**, with no narration. Abhinav can talk over the replay. The [standalone MP4](DATA612_Backup_Demo.mp4) contains the same clip. After playback, continue with slide 14.
 
 ## Q&A reference
 
