@@ -2,7 +2,7 @@
 
 The session is **20 minutes of presentation, including the demo, then 7 minutes of Q&A**. Use PowerPoint Presenter View for the spoken script. The presenter assignments and actions below are for rehearsal.
 
-Use `DATA612_Project_Presentation_Slides_2.pptx` in Presenter View. The timing below is a rehearsal target and includes space for pauses, transitions, and the terminal demo.
+Use `DATA612_Project_Presentation_Slides_2.pptx` in Presenter View. Each notes pane starts with the speaker and slide number. Read the spoken script below the heading and any italic cue. The timing below is a rehearsal target and includes space for pauses, transitions, and the terminal demo.
 
 | Presentation clock | Speaker | Slides | What to cover |
 | --- | --- | --- | --- |
