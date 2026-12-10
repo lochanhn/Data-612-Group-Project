@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "epochs": 12,
+    "batch_size": 64,
+    "train_stride": 4,
+    "patience": 3,
+    "model_dim": 64,
+    "num_heads": 4,
+    "ff_dim": 128,
+    "temporal_blocks": 2,
+    "spatial_blocks": 1,
+    "lstm_units": 64,
+    "dropout": 0.1,
+    "monitor": "val_scaled_mae"
+  },
+  "seeds": [
+    612,
+    613,
+    614
+  ],
+  "learning_rate": 0.001,
+  "stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "hashes": {
+    "run_station_gate_experiment.py": "ac654398bf8d0e19b07e87eb97b7a48afd0d83b0819f1ae0770c2f54a2652402",
+    "run_forecast_improvements.py": "7e8e1386756b87832ba3511be31ea5805e0951e7edfb4ca79daad4e5463debe1",
+    "air_quality_project.py": "3c1a4f3d9f7f3c4005fe47f3fb06c0b61d82dbde0dccbc99f306c480dcb5a034",
+    "beijing_air_quality.zip": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8"
+  },
+  "rule": "At least 1% lower mean observed MAE, 2 of 3 paired wins and no worse mean peak MAE against BOTH local and always-spatial.",
+  "cutoff": 186,
+  "representative_seed": 612
+}

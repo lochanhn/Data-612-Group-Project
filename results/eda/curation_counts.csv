@@ -1,0 +1,5 @@
+split,station_hours,complete_rows,missing_numeric,missing_wind,measured_pm25,filled_pm25
+train,315648,284217,56813,675,309276,6372
+validation,52992,49600,7697,137,51690,1302
+test,52128,48351,7695,1010,51063,1065
+total,420768,382168,72205,1822,412029,8739

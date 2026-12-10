@@ -48,3 +48,8 @@ From the existing Group Project folder on Lochan’s Mac:
 | What should we say when persistence wins the demo? | That is the outcome on one Gucheng day. Across the original test period, the LSTM had the lowest overall MAE at 44.12 compared with 51.01 for persistence. |
 | Did station attention help? | In the original test comparison, adding station attention raised overall MAE slightly from 47.45 to 47.72 and lowered high-pollution MAE from 96.28 to 91.40. |
 | Did Zaratan produce the reported results? | The reported experiments ran on an Apple M4 CPU. Zaratan HPC provides a GPU option through Slurm. |
+
+
+## Q&A on the adaptive-sharing follow-up
+
+The follow-up gave each station a learned weight for blending its own history with information from all 12 stations. On validation, always using station attention had the lowest overall error at 28.00 µg/m³. Adaptive sharing lowered high-pollution MAE from 116.86 to 108.70 versus always using station attention, with a higher overall MAE of 28.36. The separate historical test table in the deck still supports the LSTM as the best overall model in that comparison.

@@ -6,8 +6,8 @@ import shutil
 import subprocess
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DOCUMENT_DIR = ROOT / "docs" / "archive" / "interim-report"
+DOCUMENT_DIR = Path(__file__).resolve().parent
+ROOT = DOCUMENT_DIR.parents[2]
 SOURCE = DOCUMENT_DIR / "interim_progress_report.md"
 OUTPUT = DOCUMENT_DIR / "DATA612_Interim_Project_Report.pdf"
 

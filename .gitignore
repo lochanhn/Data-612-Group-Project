@@ -20,6 +20,9 @@ __pycache__/
 /results/validation_experiments/validation_*/
 /results/forecast_improvements/improvement_*/
 /results/forecast_improvements/frozen_evaluation/verification.json
+/results/station_gate/station_gate_*/
 
 # Snapshots kept when rerunning the experiments
 /previous_results/
+/archived_results/
+/retraining.log

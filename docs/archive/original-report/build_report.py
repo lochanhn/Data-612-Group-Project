@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Convert proposal.md to the class project proposal PDF."""
+"""Convert report.md to the final class project PDF."""
 
 from pathlib import Path
 import shutil
 import subprocess
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DOCUMENT_DIR = ROOT / "docs" / "archive" / "proposal"
-SOURCE = DOCUMENT_DIR / "proposal.md"
-OUTPUT = DOCUMENT_DIR / "DATA612_Class_Project_Proposal.pdf"
+DOCUMENT_DIR = Path(__file__).resolve().parent
+ROOT = DOCUMENT_DIR.parents[2]
+SOURCE = DOCUMENT_DIR / "report.md"
+OUTPUT = DOCUMENT_DIR / "DATA612_Air_Quality_Project_Report.pdf"
 
 
 def main():
