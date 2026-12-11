@@ -9,13 +9,13 @@ We use the previous 72 hours of pollution and weather observations to predict ho
 | Item | File |
 |---|---|
 | Final report | [PDF](final_submission/Final%20Report/DATA612_Final_Report.pdf) and [Markdown source](final_submission/Final%20Report/final_report.md) |
-| Code, data and trained models | [Download the source and data ZIP](final_submission/Final%20Report/DATA612_Source_and_Data.zip?raw=true) |
-| Presentation and demo | [Final PowerPoint with notes](final_submission/Final%20Presentation/DATA612_Project_Presentation_Slides_2.pptx), [backup video](final_submission/Final%20Presentation/DATA612_Backup_Demo.mp4) and [demo run sheet](final_submission/Final%20Presentation/Presentation_Run_Sheet.md) |
+| Code, data and trained models | [Download the source and data ZIP](https://github.com/lochanhn/Data-612-Group-Project/blob/main/final_submission/Final%20Report/DATA612_Source_and_Data.zip?raw=true) |
+| Presentation and demo | [Final PowerPoint with notes](https://github.com/lochanhn/Data-612-Group-Project/blob/main/final_submission/Final%20Presentation/DATA612_Final_21_Slides%20%281%29.pptx) and [demo video](https://github.com/lochanhn/Data-612-Group-Project/blob/main/final_submission/Final%20Presentation/DATA612_Backup_Demo.mp4) in the private team repository |
 | Main Python pipeline | [air_quality_project.py](air_quality_project.py) |
 | Evaluation evidence | [Historical test](results/full/metrics.csv), [measured targets only](results/full/observed_target_metrics.csv), [adaptive sharing validation](results/station_gate/validation_summary.csv) |
 | Course requirements | [Presentation and report rubric](docs/requirements/Project_Presentation_and_Report_Requirements.pdf) |
 
-For grading, extract the source and data ZIP, enter the extracted folder, and follow **Install and run the live demo** or **Replay the saved historical comparison** below. The ZIP contains the UCI data, trained checkpoints, Python source, and result tables.
+For grading, extract the source and data ZIP and follow the installation steps below from the extracted directory. The ZIP contains the UCI data, trained checkpoints, Python source, and result tables. Running the verification commands requires access only to the extracted files and the installed Python dependencies.
 
 ## Results at a glance
 
@@ -46,6 +46,7 @@ GitHub contains the presentation and grading materials. The ZIP bundles the file
 | [run_validation_experiments.py](run_validation_experiments.py) and [verify_validation_experiments.py](verify_validation_experiments.py) | Learning-rate comparisons, repeats across seeds, and verification of predictions and checkpoints. |
 | [run_forecast_improvements.py](run_forecast_improvements.py) | Temporal Transformer variants, validation-based selection, and frozen evaluation. |
 | [run_station_gate_experiment.py](run_station_gate_experiment.py) | Three-seed adaptive station-sharing comparison and fixed-weight replay. |
+| [replay_evaluation.py](final_submission/replay_evaluation.py) | Verify the historical and adaptive validation tables from saved checkpoints. |
 | [results/](results/) | [Exploration](results/eda/), [original experiments](results/full/), [reference trials](results/validation_experiments/), [forecast improvements](results/forecast_improvements/), and [adaptive sharing](results/station_gate/). |
 | `data/raw/` and `models/` | Local dataset cache and checkpoints. The source and data ZIP also includes the UCI archive and the original checkpoints. |
 | [requirements.txt](requirements.txt) | Python dependencies for the experiments and demo. |
@@ -76,7 +77,15 @@ python -m scripts.audit_curation
 python -m final_submission.replay_evaluation --all-models
 ```
 
-Replay uses the original checkpoints. It checks the published MAE values and prints results limited to measured PM2.5 targets alongside the original results, which include filled targets. No model fitting is needed.
+Replay uses the original checkpoints. It checks the published MAE values and prints results limited to measured PM2.5 targets alongside the original results, which include filled targets.
+
+To recompute the adaptive station-sharing table from the bundled checkpoints across all three seeds, run:
+
+```sh
+python -m final_submission.replay_evaluation --adaptive-validation
+```
+
+Both replay commands use saved weights. The adaptive comparison uses the validation dates, and the original comparison uses the historical test dates. Allow several minutes on CPU for both replays together.
 
 ## Reproduce the experiments
 

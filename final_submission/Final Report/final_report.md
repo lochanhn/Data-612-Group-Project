@@ -12,11 +12,12 @@ header-includes:
   - |
     \usepackage{booktabs}
     \usepackage{float}
+    \floatplacement{figure}{H}
 ---
 
 # Abstract
 
-We forecast hourly PM2.5 for the next 24 hours at 12 Beijing monitoring stations using the preceding 72 hours of pollution and weather measurements. We compare persistence, a previous-day forecast, an LSTM, a temporal Transformer, and a Transformer that attends across stations. The spatio-temporal Transformer reached a mean absolute error (MAE) of 47.72 µg/m³, 6.4% below persistence. Adding station attention slightly increased overall error compared with the temporal Transformer but lowered high-pollution MAE by 5.1%. The LSTM had the lowest original test MAE at 44.12 µg/m³, 13.5% below persistence. A follow-up changed how the temporal Transformer summarizes recent history. Using its final encoded hour reduced average validation error by 2.9% across three seeds. The reduction was 0.44% in a retrospective test comparison, where error on high-pollution readings increased. In a separate three-seed validation experiment, adaptive sharing lowered high-pollution MAE from 116.86 to 108.70 µg/m³ relative to always using spatial attention, while overall MAE increased from 28.00 to 28.36 µg/m³.
+We forecast hourly PM2.5 for the next 24 hours at 12 Beijing monitoring stations using the preceding 72 hours of pollution and weather measurements. **Our main contribution is adaptive station sharing. The Transformer learns how much to rely on a station’s own history and how much to use information from the monitoring network, separately for each station and forecast start time.** On validation across three seeds, adaptive sharing lowered high-pollution mean absolute error (MAE) from 116.86 to 108.70 µg/m³ relative to always using cross-station attention, while overall MAE rose from 28.00 to 28.36 µg/m³. Persistence had the lowest high-pollution error in that period. In the original historical test comparison, the LSTM achieved the lowest overall MAE, 44.12 µg/m³, 13.5% below persistence. The original spatio-temporal Transformer reached 47.72 µg/m³, 6.4% below persistence. The results show that the effect of cross-station information depends on which forecast errors matter.
 
 # Problem statement
 
@@ -24,15 +25,26 @@ PM2.5 is an air pollutant associated with health risks [1]. An hourly forecast a
 
 # Related work
 
-Vaswani et al. [3] introduced the Transformer and scaled dot-product attention. We adapt its encoder blocks to numeric time series and predict all 24 future hours with a regression head. AirFormer [4] applies attention across space and time to nationwide air-quality forecasting. It motivated our choice to model hours and stations in separate stages. Our Beijing model uses learned station identifiers, a shared temporal encoder, and a deterministic forecast head. The LSTM of Hochreiter and Schmidhuber [5] provides a recurrent comparison. Our contribution is the controlled comparison of spatial attention, weather inputs and temporal summarization on the same station network. Zheng et al. [6] used weather to combine local and regional air-quality forecasts. Shukla and Goel [7] found little gain from their station graph on the same monitoring network with a shorter input history and a different model. Their results motivate measuring spatial benefits by forecast hour and pollution level.
+Vaswani et al. [3] introduced the Transformer and scaled dot-product attention. We adapt its encoder blocks to hourly numerical observations and predict all 24 future hours with a regression head. AirFormer [4] applies separate temporal and spatial attention to nationwide air-quality forecasting. That separation motivated our design for Beijing’s 12 stations. We use a shared temporal encoder, learned station identifiers and a deterministic head that predicts corrections to persistence. The LSTM of Hochreiter and Schmidhuber [5] provides a recurrent comparison.
+
+Zheng et al. [6] combined local and regional air-quality predictions using weather-dependent weights. Our adaptive experiment learns the weight from the station’s local and network representations and applies it inside the model before making a forecast. Shukla and Goel [7] found little improvement from adding a station graph on the same monitoring network under a shorter input history and a different model. Their results motivate measuring spatial benefits by forecast hour and pollution level. We use the literature to motivate our model and compare performance under one common forecasting protocol.
 
 # Data preparation
 
 The UCI Beijing Multi-Site Air Quality dataset [2] provides 420,768 hourly station records from 12 monitoring sites. The records cover March 2013 through February 2017 and include six pollutants and six weather variables. The Beijing Municipal Environmental Monitoring Center supplied the pollution measurements, which were matched to nearby China Meteorological Administration weather stations [2]. We joined the station files on a common hourly index. We carried observations forward within each station and filled remaining numeric gaps with training medians. Wind direction was carried forward and remaining gaps used the training mode. We encoded wind direction with training categories and represented hour, weekday and day of year with sine and cosine. Numeric scaling used training means and standard deviations.
 
-All 420,768 station-hour rows were retained. The raw files contained 382,168 complete rows and 38,600 rows with at least one missing measurement. PM2.5 was measured in 412,029 rows and filled in 8,739. These are unique station-hour counts. Forecast windows overlap, so a single observation can be a target at several forecast horizons.
+The audit found zero duplicate station-hour keys. We processed and retained all 420,768 station-hour rows. The 382,168 complete rows and 38,600 rows with at least one gap are counts before filling. The audit counted 72,205 missing numeric cells and 1,822 missing wind directions. These totals count individual cells and can include several gaps in one row. All model inputs were finite after preparation.
 
-Each example contains a 72 × 12 × 33 input tensor and a 24 × 12 PM2.5 target. Each window belongs entirely to one chronological split. The original runs used every second training window (13,105 examples), and the follow-up used every fourth (6,553 examples). Evaluation used every available window in the corresponding period.
+| Split | Rows retained | Complete before filling | Measured PM2.5 | Filled PM2.5 |
+|:--|--:|--:|--:|--:|
+| Training | 315,648 | 284,217 | 309,276 | 6,372 |
+| Validation | 52,992 | 49,600 | 51,690 | 1,302 |
+| Test | 52,128 | 48,351 | 51,063 | 1,065 |
+| **Total** | **420,768** | **382,168** | **412,029** | **8,739** |
+
+Training-only exploration used observed readings. Monthly mean PM2.5 ranged from 42.8 to 150.5 µg/m³, and pairwise correlations between stations ranged from 0.78 to 0.97. These patterns motivated calendar features and a direct test of whether sharing station histories improves forecasts. The 33 inputs comprise six pollutants, five numeric weather measurements, 16 wind-direction indicators and six calendar features. We excluded row identifiers and used timestamps and station labels to align the input.
+
+Each example contains a 72 × 12 × 33 input tensor and a 24 × 12 PM2.5 target. Each window belongs entirely to one chronological split. The original runs used every second training window (13,105 examples), and the follow-up used every fourth (6,553 examples). Evaluation used every available window in the corresponding period. Forecast windows overlap, so a single observed station-hour can count as a target at several horizons.
 
 | Split | Period | Hours | Available windows |
 |:--|:--|--:|--:|
@@ -70,6 +82,12 @@ In the original temporal Transformer, the mean of the 72 encoded hours becomes e
 
 ![Original spatial Transformer. The latest PM2.5 reading feeds the forecast directly. The attention path learns a correction for each hour and station.](../../results/full/plots/architecture.png){width=92% fig-pos=H}
 
+## Project novelty
+
+**The model learns when to rely on a station’s own history and when to draw more heavily on other stations.** The shared encoder first produces a local summary $l$ from that station’s history. Cross-station attention produces a network summary $s$. A sigmoid layer reads both summaries and outputs a weight $g$ between 0 and 1. The blend $(1-g)l+gs$ goes into the forecast head, which predicts 24 hourly corrections to persistence. A weight near 0 favors the local summary and a weight near 1 favors the network summary. The model can assign different weights to two stations at the same forecast time and to the same station on different days.
+
+This adapts the idea of combining local and regional information [4, 6] at the level of a station’s learned representation. The gate adds 129 parameters to the always-spatial Transformer and uses one weight for all 24 horizons of a station’s forecast. The experiment holds the temporal encoder design and training settings fixed across the local-only, always-spatial and adaptive models. A separate replay holds the fitted adaptive model fixed and changes only whether the sharing weight can vary over time.
+
 # Training and evaluation
 
 We implemented the models in Python 3.11 using Keras 3.15.1 and TensorFlow 2.20.0. pandas and NumPy handled data preparation and scoring. Matplotlib and Seaborn produced the plots. The experiments ran on an Apple M4 CPU.
@@ -78,11 +96,11 @@ The original experiment used Adam at a learning rate of 0.001, Huber loss, batch
 
 MAE averages the absolute difference between a forecast and its target. Root mean squared error (RMSE) gives heavier weight to large errors. Both are reported in µg/m³ after reversing standardization. High-pollution MAE includes targets at or above 186 µg/m³, the training period's 90th percentile. Forecast-hour comparisons average across locations and windows. The historical test period was held out during the original training. It had already been scored when the follow-up began, so the follow-up comparison on those dates is retrospective. We chose the variant using the validation results before scoring the follow-up test comparison. Seed 612 was fixed in the experiment plan.
 
-\clearpage
-
 # Results
 
 ## Original test comparison
+
+All errors in the table are in µg/m³. Lower values indicate better performance.
 
 | Model | MAE | RMSE | High-pollution MAE |
 |:--|--:|--:|--:|
@@ -95,7 +113,11 @@ MAE averages the absolute difference between a forecast and its target. Root mea
 
 The spatio-temporal Transformer beat persistence by 3.28 µg/m³. Its average error was 0.28 higher than the temporal Transformer, while its high-pollution error was 4.88 lower. Adding weather to the spatial model lowered overall error from 49.20 to 47.72, with higher high-pollution error. The LSTM had the lowest error on both measures. At hour 24 the LSTM reached an MAE of 60.71, compared with 64.85 for the spatio-temporal Transformer and 72.22 for persistence.
 
-On the 1,198,450 forecast-target pairs with measured PM2.5, the LSTM, temporal Transformer, spatial Transformer and persistence had MAE of 44.41, 47.67, 48.07 and 51.46 µg/m³, respectively. Across 187,680 measured high-pollution pairs, the spatial and temporal Transformer MAEs were 91.71 and 96.01 µg/m³. The conclusions hold when the scoring excludes filled targets.
+Using only the 1,198,450 forecast-target pairs with measured PM2.5 (of 1,223,712 total), the LSTM, temporal Transformer, spatial Transformer and persistence had MAEs of 44.41, 47.67, 48.07 and 51.46 µg/m³, respectively. Across 187,680 measured high-pollution pairs, the spatial and temporal Transformer MAEs were 91.71 and 96.01 µg/m³. The LSTM still led on overall MAE, and the trade-off between temporal and spatial attention remained.
+
+\clearpage
+
+![Historical test MAE by forecast hour. Error rises with the forecast horizon, and the LSTM finishes with the lowest hour-24 error.](../../results/full/plots/horizon_mae.png){width=76% fig-pos=H}
 
 ## Follow-up temporal Transformer
 
@@ -115,15 +137,15 @@ The last-hour variant had the lowest mean validation MAE. On the 1,213,376 origi
 | Matched temporal control | 46.96 | **75.23** | **98.05** |
 | Last encoded hour | **46.75** | 75.71 | 108.79 |
 
-The selected variant lowered overall historical test MAE by 0.21 µg/m³ (0.44%). RMSE rose by 0.48, and high-pollution MAE rose by 10.74. Its biggest gain among the reported forecast hours was at hour 6, where MAE fell from 37.22 to 36.35. At hour 24, MAE rose from 63.11 to 63.38. The original LSTM run still had the lowest historical test MAE across the project.
+The selected variant lowered overall historical test MAE by about 0.2 µg/m³ (0.44%). RMSE rose by 0.48, and high-pollution MAE rose by 10.74. Its biggest gain among the reported forecast hours was at hour 6, where MAE fell from 37.22 to 36.35. At hour 24, MAE rose from 63.11 to 63.38. The original LSTM run still had the lowest historical test MAE across the project.
 
-![An example Gucheng event from the original test period. The plotted models miss the full size of the observed peak.](../../results/full/plots/forecast_example.png){width=72% fig-pos=H}
+![An example Gucheng event from the original test period. The plotted models miss the full size of the observed peak.](../../results/full/plots/forecast_example.png){width=55% fig-pos=H}
 
 ## Adaptive station sharing
 
-We tested a Beijing-specific adaptation that lets each monitoring station vary how much it uses information from the network. We compared three Transformers with the same last-hour temporal encoder. The local control uses each station's temporal representation. The always-spatial control uses the output of the station attention block. The adaptive model learns a weight from zero to one for each station and forecast origin and uses it to blend the two representations. It has 109,913 parameters, 129 more than the always-spatial control.
+All three Transformer variants use the last-hour encoder. The local control uses its station’s history, the always-spatial control uses the station-attention output, and the adaptive model uses the learned blend. The adaptive model has 109,913 parameters.
 
-![The adaptive model combines the local representation with the output of station attention. Both routes use the same temporal encoder.](../../results/station_gate/adaptive_architecture.png){width=84% fig-pos=H}
+![The adaptive model combines the local representation with the output of station attention. Both routes use the same temporal encoder.](../../results/station_gate/adaptive_architecture.png){width=78% fig-pos=H}
 
 The table gives three-seed mean errors in µg/m³ from 1,213,376 measured validation forecast-target pairs, including 45,531 measured high-pollution pairs. The validation rule required at least a 1% MAE reduction, two paired seed wins and no increase in mean peak MAE against both Transformer controls.
 
@@ -136,21 +158,25 @@ The table gives three-seed mean errors in µg/m³ from 1,213,376 measured valida
 | Always-spatial Transformer | 28.00 | 42.90 | 116.86 |
 | Adaptive sharing | 28.36 | 42.92 | 108.70 |
 
-Relative to the local Transformer, the adaptive model changed validation MAE from 28.59 to 28.36 and high-pollution MAE from 122.17 to 108.70. Always-spatial attention had the lowest overall validation MAE and beat the adaptive model at all three seeds. Persistence had the lowest high-pollution MAE during this period. The adaptive model did not meet the validation rule. The original historical comparison remains the basis for the overall test ranking.
+**Adaptive sharing lowered high-pollution validation MAE by 7.0% relative to always-spatial attention.** It also improved on the local Transformer on both error measures. Always-spatial attention had the lowest overall validation MAE and beat the adaptive model on that metric at all three seeds. Persistence had the lowest high-pollution MAE during this period. The adaptive model fell short of the preset validation rule, so its evaluation ended at validation. The original historical comparison remains the basis for the overall test ranking.
 
 We replayed each fitted adaptive model using a constant sharing weight for each station, calculated from its training forecasts. Letting the weight vary reduced MAE by an average of 0.28 µg/m³ across the three seeds and improved MAE in every seed. The replay held all trained model parameters fixed and changed only the sharing weights supplied to the output head.
 
-![MAE by forecast hour on measured validation targets, averaged across three seeds.](../../results/station_gate/validation_horizon_mae.png){width=75% fig-pos=H}
+![MAE by forecast hour on measured validation targets, averaged across three seeds.](../../results/station_gate/validation_horizon_mae.png){width=65% fig-pos=H}
 
 # Live demonstration
 
 The demo takes a station and forecast start time, loads the trained checkpoints and prints 24 hourly predictions in µg/m³ alongside the historical targets. The presentation uses Gucheng on January 1, 2017. Its MAE was 59.00 for persistence, 64.57 for the spatial Transformer and 93.01 for the LSTM. This one-day example shows how to run and interpret a forecast. The full historical comparison above measures performance across the complete test period.
 
-Run `python -m final_submission.demo_forecast` from the extracted source and data archive. The presentation folder includes the prerecorded backup, `DATA612_Backup_Demo.mp4`, which shows the command and the matching output.
+Run `python -m final_submission.demo_forecast` from the extracted archive.
 
 # Limitations and future work
 
-The experiment covers one city and one historical test period. Heavy overlap between windows also means that nearby errors are correlated. The three-seed comparison measures sensitivity to training randomness, while a new chronological period would be needed to establish how well the gain transfers. Forward filling can smooth short spikes, including some targets in the main score. The observed-only validation check addresses imputed targets in that period. The model uses past weather and learned station identifiers. The reported experiments ran locally. Zaratan provides a GPU option for larger experiments. A follow-up could test weather forecasts available at prediction time, geographic or wind-direction information between stations, and a training objective that places more weight on high-pollution errors.
+**Generalization across seasons and sites.** The dataset covers one city, and the adaptive model was scored on one six-month validation period. Repeating training with three seeds measures sensitivity to initialization and training order within that period. Overlapping windows can also share the same measured targets. A follow-up should lock model settings before evaluation on a later, untouched period that includes multiple seasons. Reporting errors by season and station, with uncertainty estimated over contiguous blocks of days, would show how stable the results are.
+
+**Sudden pollution spikes and missing readings.** The models can underestimate rapid rises, as the Gucheng example shows. Carrying the last reading forward can also smooth input peaks during gaps. Measured-only scoring removes filled readings from the error calculation, while missing inputs still require handling. A follow-up could give the model a missing-reading indicator and the time since its last measurement, then compare a loss that gives more weight to high-pollution errors. Overall MAE, high-pollution MAE and RMSE would show whether better peak forecasts come at the cost of larger errors elsewhere.
+
+**Weather and station context.** The model uses past weather, learned station identifiers and a single sharing weight for all 24 forecast hours. Future experiments could test weather forecasts issued before prediction time, distance and wind direction between stations, or sharing weights that vary by forecast hour. Compare each change with the LSTM, persistence and both Transformer controls under the same protocol. The target for a follow-up is lower high-pollution error while preserving overall accuracy on a new holdout.
 
 # Group contributions
 
@@ -162,10 +188,17 @@ The three group members jointly designed the forecasting approach, model compari
 
 # Source code, data and reproduction
 
-The accompanying source and data ZIP includes the Python scripts, dependency versions, original UCI dataset archive, saved demo checkpoints and result summaries. The command `python -m final_submission.replay_evaluation --all-models` recomputes full-period metrics from the bundled original checkpoints. The live demonstration runs real inference for a selected station and historical timestamp. See the README for installation, evaluation and reproduction commands.
+The standalone `DATA612_Source_and_Data.zip` includes the original UCI data, dependencies, source, checkpoints and results. Start with `air_quality_project.py` for data preparation, training and evaluation. The follow-up runners and retraining command are listed in the bundled README.
 
-- Project repository (private team copy). <https://github.com/lochanhn/Data-612-Group-Project>
-- Original dataset and citation. <https://doi.org/10.24432/C5RK5G>
+After extracting the ZIP, use Python 3.11 to install the dependencies and replay the historical test and three-seed adaptive validation comparisons from the saved checkpoints.
+
+```sh
+python -m pip install -r requirements.txt
+python -m final_submission.replay_evaluation --all-models
+python -m final_submission.replay_evaluation --adaptive-validation
+```
+
+[Private project repository](https://github.com/lochanhn/Data-612-Group-Project)
 
 # References
 
@@ -175,4 +208,4 @@ The accompanying source and data ZIP includes the Python scripts, dependency ver
 4. Y. Liang et al. *AirFormer: Predicting Nationwide Air Quality in China with Transformers*. AAAI, 2023. <https://doi.org/10.1609/aaai.v37i12.26676>
 5. S. Hochreiter and J. Schmidhuber. *Long Short-Term Memory*. Neural Computation, 1997. <https://doi.org/10.1162/neco.1997.9.8.1735>
 6. Y. Zheng et al. *Forecasting Fine-Grained Air Quality Based on Big Data*. KDD, 2015. <https://doi.org/10.1145/2783258.2788573>
-7. S. Shukla and G. Goel. *Does a Station Graph Help? Multi-Horizon PM2.5 Forecasting at Twelve Beijing Monitoring Stations*. IJCSE, 2026. <https://doi.org/10.26438/ijcse.v14i11.7606>
+7. S. Shukla and G. Goel. *Does a Station Graph Help? Multi-Horizon PM2.5 Forecasting at Twelve Beijing Monitoring Stations*. IJCSE, 2026. <https://ijcseonline.org/index.php/j/article/view/7606>
